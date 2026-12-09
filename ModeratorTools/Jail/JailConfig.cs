@@ -29,6 +29,7 @@ public sealed class JailConfig
     public string IPPermissions { get; set; } = "";
 
     [Description("Extra jail positions relative to Surface")]
+    // TODO: update
     public List<SerializedRotation> ExtraPositions { get; set; } =
     [
         new(130.4693f, -7.594038f, 21.48689f),
