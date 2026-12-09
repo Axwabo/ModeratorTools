@@ -58,13 +58,13 @@ public static class JailConfigUtils
             return "!Couldn't find custom configured positions.";
         }
 
-        if (index < 0 || index >= config.ExtraPositions.Count)
+        if (index < 0 || index >= config.ExtraJailPositionsBeta.Count)
         {
             position = Vector3.zero;
-            return $"!Invalid index. There are only {"extra position".PluralizeWithCount(config.ExtraPositions.Count)}.";
+            return $"!Invalid index. There are only {"extra position".PluralizeWithCount(config.ExtraJailPositionsBeta.Count)}.";
         }
 
-        position = (Vector3) config.ExtraPositions[index] + Vector3.up + RoomIdentifier.AllRoomIdentifiers
+        position = config.ExtraJailPositionsBeta[index] + Vector3.up + RoomIdentifier.AllRoomIdentifiers
             .Where(e => e.Name == RoomName.SzExterior)
             .Select(e => e.transform.position)
             .FirstOrDefault();

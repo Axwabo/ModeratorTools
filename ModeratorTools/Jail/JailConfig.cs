@@ -28,8 +28,11 @@ public sealed class JailConfig
     [Description($"Used to restrict IP viewing in the jail history GUI. If empty, only mt.jailData is needed. Requires {nameof(ModeratorToolsConfig.VanillaPermissions)} to be disabled.")]
     public string IPPermissions { get; set; } = "";
 
-    [Description("Extra jail positions relative to Surface")]
-    // TODO: update
+    [Description("Extra jail positions relative to \"SzExterior\" - no defaults for now as there's only one tower. Useful if you're modifying the map (e.g. with AegisEditor). Example inescapable spot: \"- {x: 43, y: 0, z: -18}\"")]
+    public List<Vector3> ExtraJailPositionsBeta { get; set; } = [];
+
+    [Description("!UNUSED! Extra jail positions relative to Surface")]
+    [Obsolete($"Use {nameof(ExtraJailPositionsBeta)}", true)]
     public List<SerializedRotation> ExtraPositions { get; set; } =
     [
         new(130.4693f, -7.594038f, 21.48689f),
