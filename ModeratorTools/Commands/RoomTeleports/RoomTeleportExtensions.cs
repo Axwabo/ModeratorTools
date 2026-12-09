@@ -7,7 +7,7 @@ public static class RoomTeleportExtensions
 
     private static bool TryGetTeleportOffset(this RoomType type, out Vector3 offset)
     {
-        if (ModeratorToolsPlugin.Cfg?.RoomTeleportOffsets is not { } offsets)
+        if (ModeratorToolsPlugin.Cfg?.BetaRoomTeleportOffsets is not { } offsets)
         {
             offset = Vector3.zero;
             return false;

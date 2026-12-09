@@ -28,7 +28,25 @@ public sealed class ModeratorToolsConfig
 
     public JailConfig Jail { get; set; } = new();
 
-    [Description("Position offset to teleport to in rooms which have a fatal/unreachable origin point.")]
+    [Description("New 15.0 position offset to teleport to in rooms which have a fatal/unreachable origin point.")]
+    public List<MapPointByRoomType> BetaRoomTeleportOffsets { get; set; } =
+    [
+        new(RoomType.EzCollapsedTunnel, 0, 0, 5),
+        new(RoomType.HczAcroamaticAbatement, 2.5f, 0, 2.5f),
+        new(RoomType.HczArmory, -2),
+        new(RoomType.HczTesla, 4),
+        new(RoomType.HczTestroom, 0, 0, 5.5f),
+        new(RoomType.Lcz173, -5),
+        new(RoomType.Lcz330, -5),
+        new(RoomType.LczArmory, -4.5f),
+        new(RoomType.LczCurve, 1, 0, -1),
+        new(RoomType.SzExterior, 0, 2),
+        new(RoomType.SzGarage, 0, 2),
+        new(RoomType.SzCassie, 1.5f, 2, 4)
+    ];
+
+    [Description("!UNUSED! Position offset to teleport to in rooms which have a fatal/unreachable origin point.")]
+    [Obsolete($"Use {nameof(BetaRoomTeleportOffsets)}", true)]
     public List<MapPointByRoomType> RoomTeleportOffsets { get; set; } =
     [
         new(RoomType.EzCollapsedTunnel, 0, 0, 5),
